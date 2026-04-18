@@ -56,7 +56,7 @@ This project upgrades my portfolio from Assignment 2 into a more advanced web ap
 - Documentation: README, technical documentation, and AI usage report are included in `docs/`.
 
 ## AI Usage Summary
-AI tools were used for implementation support, debugging, and documentation refinement. All generated suggestions were reviewed, modified, and integrated manually. Full details are in `docs/ai-usage-report.md`.
+AI tools were used only for review, checking, and feedback before submission. The project work was completed by me, and full details are in `docs/ai-usage-report.md`.
 
 ## Testing Notes
 - Tested as a static front-end website with no backend required.

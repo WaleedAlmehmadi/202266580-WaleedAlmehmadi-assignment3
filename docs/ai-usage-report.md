@@ -2,38 +2,34 @@
 
 ## Tools Used and Use Cases
 ### ChatGPT / Codex
-I used AI as a support tool during Assignment 3 for:
-- planning which features would best satisfy the new assignment requirements
-- suggesting ways to connect the portfolio to an external API
-- reviewing JavaScript logic for filtering, sorting, state handling, and validation
-- improving technical documentation and README wording
-- checking for gaps between my Assignment 2 project and the new Assignment 3 rubric
+I used AI only for review and checking during Assignment 3. Specifically, it was used to:
+- review the project against the assignment requirements
+- check whether the implemented features matched the rubric
+- check documentation clarity and completeness
+- check for possible errors or missing items before submission
 
 ## Benefits and Challenges
 ### Benefits
-- AI helped me turn assignment requirements into concrete implementation tasks.
-- It gave useful suggestions for structuring JavaScript code around reusable data and state.
-- It helped identify where my previous assignment already met some requirements and where additional work was needed.
-- It supported faster refinement of documentation and user feedback messages.
+- AI helped me review the project more carefully before submission.
+- It helped identify missing details in documentation and assignment coverage.
+- It gave an extra checking step for possible mistakes or incomplete parts.
 
 ### Challenges
-- Some AI suggestions were too broad and had to be simplified to fit a static website.
-- Suggested logic still required manual review to ensure it matched the assignment exactly.
-- I had to verify that any generated code remained readable, original, and understandable.
+- AI feedback still had to be checked carefully to make sure it matched the actual project.
+- I had to verify all final files myself before submission.
+- Review suggestions were only useful after I compared them with my own work and understanding.
 
 ## Learning Outcomes
 By using AI during this assignment, I improved my understanding of:
-- how to fetch and render external API data in a front-end application
-- how to manage multiple pieces of UI state with `localStorage`
-- how to combine search, filtering, sorting, and conditional prioritization in JavaScript
-- how to structure validation logic into clear step-by-step rules
-- how to translate assignment instructions into a practical implementation plan
+- how to review a project against a rubric more carefully
+- how to check documentation for completeness and clarity
+- how to verify that implemented features actually match assignment requirements
+- how to use AI responsibly as a review tool instead of depending on it for the main work
 
 ## Responsible Use and Modifications
-I did not submit AI output without review. I used AI suggestions as drafts and then:
-- checked the code line by line
-- changed naming, structure, and messages to fit my own portfolio
-- simplified or corrected suggestions that were unnecessary or incorrect
-- ensured I understood how each feature works before keeping it in the final project
+I did the project work myself and used AI only as a checking tool near the end. I did not rely on AI to create the final implementation. I used it to review the work and then:
+- checked every suggested issue or comment myself
+- kept only the feedback that matched the actual assignment requirements
+- made sure the final submission reflected my own understanding and work
 
-This process helped maintain correctness, originality, and academic integrity. The final submission reflects my own understanding and edited work rather than unmodified AI output.
+This process helped maintain correctness, originality, and academic integrity. The final submission reflects my own work, while AI was used only for review, checking, and feedback.

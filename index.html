@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" id="top">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Advanced portfolio web application for Waleed Almehmadi with GitHub API integration, state management, project filtering, and form validation."
+  />
+  <title>Waleed Almehmadi | Assignment 3 Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top" aria-label="Go to top">WA</a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteMenu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="site-menu" id="siteMenu">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#github">GitHub</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="ghost-button" type="button" aria-label="Toggle color theme">Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="about">
+      <div class="container hero-layout">
+        <div class="hero-copy reveal">
+          <p class="eyebrow" id="greetingBadge">Welcome back</p>
+          <h1>Advanced portfolio for <span>Waleed Almehmadi</span></h1>
+          <p class="lead">
+            A portfolio that now includes API integration, saved visitor preferences,
+            multi-step filtering rules, and stronger client-side validation.
+          </p>
+
+          <div class="hero-actions">
+            <a class="primary-button" href="#projects">Explore Projects</a>
+            <a class="secondary-button" href="#github">View GitHub Data</a>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <p class="stat-label">Time on Site</p>
+              <strong id="visitTimer">00:00</strong>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Profile Status</p>
+              <strong id="loginStatusText">Guest Mode</strong>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Recommended Track</p>
+              <strong id="selectedLevelDisplay">Beginner</strong>
+            </article>
+          </div>
+        </div>
+
+        <aside class="panel reveal delay-1">
+          <div class="panel-header">
+            <p class="panel-kicker">Saved State</p>
+            <h2>Personalize the experience</h2>
+          </div>
+
+          <form id="preferencesForm" class="stack-form" novalidate>
+            <label for="visitorName">Your name</label>
+            <input id="visitorName" name="visitorName" type="text" maxlength="30" placeholder="Enter your first name" />
+
+            <label for="experienceLevel">Skill level</label>
+            <select id="experienceLevel" name="experienceLevel">
+              <option value="beginner">Beginner</option>
+              <option value="intermediate">Intermediate</option>
+              <option value="advanced">Advanced</option>
+            </select>
+
+            <div class="button-row">
+              <button class="primary-button" type="submit">Save preferences</button>
+              <button class="secondary-button" type="button" id="loginToggle">Log In</button>
+            </div>
+
+            <button class="text-button" type="button" id="clearPreferences">Clear saved data</button>
+          </form>
+
+          <p class="status-message" id="preferenceMessage" aria-live="polite"></p>
+
+          <div class="mini-grid">
+            <div>
+              <h3>Current focus</h3>
+              <p id="levelMessage">Beginner visitors see simpler portfolio projects first.</p>
+            </div>
+            <div>
+              <h3>State features</h3>
+              <p>Theme, profile mode, and visitor preferences persist with localStorage.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section projects-section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Complex Logic</p>
+          <h2 id="projects">Projects</h2>
+          <p>
+            Search, filter, and sort the same dataset with multiple rules, then adapt the recommendation
+            based on the selected visitor skill level.
+          </p>
+        </div>
+
+        <div class="toolbar reveal delay-1">
+          <label class="search-field" for="projectSearch">
+            <span>Search projects</span>
+            <input id="projectSearch" type="search" placeholder="Type Java, API, dashboard..." />
+          </label>
+
+          <label class="sort-field" for="projectSort">
+            <span>Sort projects</span>
+            <select id="projectSort">
+              <option value="date-desc">Newest first</option>
+              <option value="date-asc">Oldest first</option>
+              <option value="title-asc">Title A-Z</option>
+              <option value="title-desc">Title Z-A</option>
+            </select>
+          </label>
+
+          <div class="filter-group" role="group" aria-label="Project category filters">
+            <button class="filter-button active" type="button" data-filter="all">All</button>
+            <button class="filter-button" type="button" data-filter="web">Web</button>
+            <button class="filter-button" type="button" data-filter="java">Java</button>
+            <button class="filter-button" type="button" data-filter="api">API</button>
+            <button class="filter-button" type="button" data-filter="ui">UI</button>
+          </div>
+        </div>
+
+        <p class="recommendation-note reveal" id="recommendationText">
+          Beginner track active: the list prioritizes easier projects and learning-friendly descriptions.
+        </p>
+
+        <div class="project-grid" id="projectGrid"></div>
+        <p class="empty-state" id="emptyState" hidden>No projects match the current filter and search rules.</p>
+      </div>
+    </section>
+
+    <section class="section api-section" id="github">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">API Integration</p>
+          <h2>GitHub Portfolio Snapshot</h2>
+          <p>
+            This section fetches live portfolio data from GitHub and updates the page at runtime.
+            If the request fails, the page shows a clear fallback message.
+          </p>
+        </div>
+
+        <div class="api-header reveal delay-1">
+          <div>
+            <h3 class="subheading">Public data source</h3>
+            <p class="muted-text">GitHub REST API for the account cn7n.</p>
+          </div>
+          <button class="ghost-button" id="reloadGithub" type="button">Reload GitHub Data</button>
+        </div>
+
+        <p class="status-message is-visible" id="githubStatus" aria-live="polite">Loading GitHub data...</p>
+        <div class="repo-grid" id="githubGrid"></div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-layout">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Validation</p>
+          <h2>Contact Me</h2>
+          <p>
+            The form checks multiple conditions before accepting the submission:
+            valid name, valid email, selected reason, and a detailed enough message.
+          </p>
+        </div>
+
+        <form id="contactForm" class="contact-form panel reveal delay-1" novalidate>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Your full name" />
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="name@example.com" />
+
+          <label for="subject">Reason for contact</label>
+          <select id="subject" name="subject">
+            <option value="">Select one option</option>
+            <option value="project">Project feedback</option>
+            <option value="collaboration">Collaboration</option>
+            <option value="question">General question</option>
+          </select>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Write a short message with at least 20 characters"></textarea>
+
+          <label class="checkbox-field" for="contactPolicy">
+            <input id="contactPolicy" name="contactPolicy" type="checkbox" />
+            <span>I confirm this message is complete and ready to send.</span>
+          </label>
+
+          <button class="primary-button" type="submit">Validate Submission</button>
+          <p class="status-message" id="formMessage" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-layout">
+      <p>&copy; <span id="year"></span> Waleed Almehmadi</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
